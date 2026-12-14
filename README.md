@@ -1,16 +1,80 @@
-# React + Vite
+# Tripora ✈️
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+**Discover the world. Plan your next adventure.**
 
-Currently, two official plugins are available:
+Tripora is an interactive travel discovery platform designed to make exploring destinations and planning trips more engaging.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Currently under development, Tripora aims to combine an immersive visual experience with a clean, intuitive interface.
 
-## React Compiler
+## 🚀 Project Status
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+**In Development**
 
-## Expanding the ESLint configuration
+Tripora is being built as part of a hackathon project.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## ✨ Vision
+
+- Discover interesting travel destinations.
+- Explore destinations through an immersive interface.
+- Experience smooth interactions and animations.
+- Enjoy a responsive experience across devices.
+- Make travel discovery simple and engaging.
+
+## 🛠️ Tech Stack
+
+- React
+- JavaScript
+- Tailwind CSS v4
+- Vite
+
+## 💻 Getting Started
+
+Clone the repository:
+
+    git clone https://github.com/vineshkumar553/Tripora.git
+
+Navigate to the project directory:
+
+    cd Tripora
+
+Install dependencies:
+
+    npm install
+
+Start the development server:
+
+    npm run dev
+
+The application will be available at:
+
+http://localhost:5173
+
+## 📁 Project Structure
+
+    Tripora/
+    ├── .github/
+    │   └── workflows/
+    ├── public/
+    ├── src/
+    │   ├── components/
+    │   ├── pages/
+    │   ├── App.jsx
+    │   ├── index.css
+    │   └── main.jsx
+    ├── index.html
+    ├── package.json
+    └── vite.config.js
+
+## 🌐 Deployment
+
+The project is configured for GitHub Pages deployment using GitHub Actions.
+
+Vercel deployment may also be used for production previews.
+
+## 📌 Note
+
+This project is actively being developed. Features, design, and functionality may change as development progresses.
+
+---
+
+**Built with React and Tailwind CSS.**
