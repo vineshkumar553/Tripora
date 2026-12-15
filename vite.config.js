@@ -3,6 +3,5 @@ import { defineConfig } from 'vite'
 import tailwindcss from '@tailwindcss/vite'
 
 export default defineConfig({
-  base: '/Tripora/',
   plugins: [react(), tailwindcss()],
 })
