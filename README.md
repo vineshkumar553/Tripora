@@ -1,80 +1,45 @@
-# Tripora ✈️
+Tripora ✈️
 
-**Discover the world. Plan your next adventure.**
+Discover the world. Plan your next adventure.
 
-Tripora is an interactive travel discovery platform designed to make exploring destinations and planning trips more engaging.
+🌐 Live Demo: https://tripora-public.vercel.app/
 
-Currently under development, Tripora aims to combine an immersive visual experience with a clean, intuitive interface.
+Tripora is a modern travel discovery platform designed to help users explore destinations and discover new travel experiences.
 
-## 🚀 Project Status
+🚧 Project Status
 
-**In Development**
+Currently in Development.
 
-Tripora is being built as part of a hackathon project.
+🎯 Vision
 
-## ✨ Vision
+The goal of Tripora is to create a visually engaging travel discovery experience with smooth animations, beautiful destinations, and an intuitive interface.
 
-- Discover interesting travel destinations.
-- Explore destinations through an immersive interface.
-- Experience smooth interactions and animations.
-- Enjoy a responsive experience across devices.
-- Make travel discovery simple and engaging.
+🛠️ Tech Stack
 
-## 🛠️ Tech Stack
+React
 
-- React
-- JavaScript
-- Tailwind CSS v4
-- Vite
+JavaScript
 
-## 💻 Getting Started
+Tailwind CSS v4
 
-Clone the repository:
+Vite
 
-    git clone https://github.com/vineshkumar553/Tripora.git
+🚀 Getting Started
 
-Navigate to the project directory:
+Clone the repository.
 
-    cd Tripora
+Navigate to the project folder.
 
-Install dependencies:
+Install dependencies using npm install.
 
-    npm install
+Start the development server using npm run dev.
 
-Start the development server:
+🌐 Deployment
 
-    npm run dev
+Tripora is deployed using Vercel.
 
-The application will be available at:
+Every push to the connected GitHub production branch automatically triggers a new deployment.
 
-http://localhost:5173
+Live Website: https://tripora-public.vercel.app/
 
-## 📁 Project Structure
-
-    Tripora/
-    ├── .github/
-    │   └── workflows/
-    ├── public/
-    ├── src/
-    │   ├── components/
-    │   ├── pages/
-    │   ├── App.jsx
-    │   ├── index.css
-    │   └── main.jsx
-    ├── index.html
-    ├── package.json
-    └── vite.config.js
-
-## 🌐 Deployment
-
-The project is configured for GitHub Pages deployment using GitHub Actions.
-
-Vercel deployment may also be used for production previews.
-
-## 📌 Note
-
-This project is actively being developed. Features, design, and functionality may change as development progresses.
-
----
-
-**Built with React and Tailwind CSS.**
+Built with React and Tailwind CSS. ✈️
