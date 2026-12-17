@@ -44,29 +44,23 @@ function Navbar() {
     ]
 
     const logoClasses =
-        "shrink-0 font-['Instrument_Serif',serif] text-[40px] leading-none tracking-[-1px] text-[#202c35] no-underline max-[600px]:text-[36px]"
+        "shrink-0 font-['Instrument_Serif',serif] text-[40px] leading-none tracking-[-1px] text-white no-underline max-[600px]:text-[36px]"
 
     const ctaClasses =
-        "inline-flex min-h-[54px] items-center justify-between gap-[22px] whitespace-nowrap rounded-[9px] border border-[#315c75] bg-[#315c75] py-2 pl-[22px] pr-[10px] font-['Manrope',sans-serif] text-[12px] font-bold text-white no-underline transition-[background,transform] duration-300 hover:-translate-y-0.5 hover:border-[#202c35] hover:bg-[#202c35]"
+        "inline-flex min-h-[54px] items-center justify-between gap-[22px] whitespace-nowrap rounded-[9px] border border-white/50 bg-white/10 py-2 pl-[22px] pr-[10px] font-['Manrope',sans-serif] text-[12px] font-bold text-white no-underline backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:bg-white/20"
 
     const iconClasses =
         "flex h-9 w-9 shrink-0 items-center justify-center rounded-[6px] bg-white/[0.16] text-[17px] text-white transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
 
     return (
         <>
-            {/* NAVBAR */}
-
-            <nav className="sticky top-0 z-[100] w-full border-b border-[#d9e4e9] bg-[rgba(244,248,250,0.95)] backdrop-blur-[16px]">
+            <nav className="absolute left-0 top-0 z-[100] w-full border-b border-white/20 bg-black/10 backdrop-blur-md">
 
                 <div className="mx-auto flex h-[88px] w-full max-w-[1440px] items-center justify-between px-[60px] max-[1023px]:h-20 max-[1023px]:px-[35px] max-[600px]:h-[74px] max-[600px]:px-[21px]">
 
-                    {/* LOGO */}
-
                     <a href="/" className={logoClasses}>
-                        Tripora<span className="text-[#315c75]">.</span>
+                        Tripora<span className="text-white/70">.</span>
                     </a>
-
-                    {/* DESKTOP LINKS */}
 
                     <ul className="m-0 flex list-none items-center gap-[42px] p-0 max-[1023px]:hidden">
 
@@ -76,8 +70,8 @@ function Navbar() {
                                     href={link.href}
                                     className={`relative inline-block py-3 font-['Manrope',sans-serif] text-[13px] font-semibold no-underline transition-colors duration-300 ${
                                         index === 0
-                                            ? 'text-[#315c75] after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-full after:bg-[#315c75] after:content-[""]'
-                                            : 'text-[#71818b] hover:text-[#315c75]'
+                                            ? 'text-white after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-full after:bg-white after:content-[""]'
+                                            : 'text-white/75 hover:text-white'
                                     }`}
                                 >
                                     {link.name}
@@ -87,8 +81,6 @@ function Navbar() {
 
                     </ul>
 
-                    {/* DESKTOP CTA */}
-
                     <a
                         href="#plan"
                         className={`group max-[1023px]:hidden ${ctaClasses}`}
@@ -97,27 +89,23 @@ function Navbar() {
                         <span className={iconClasses}>↗</span>
                     </a>
 
-                    {/* MOBILE MENU BUTTON */}
-
                     <button
                         type="button"
                         onClick={() => setIsOpen(true)}
                         aria-label="Open navigation"
                         aria-expanded={isOpen}
-                        className={`hidden h-[46px] w-[46px] flex-col items-center justify-center gap-[7px] rounded-[9px] border border-[#d9e4e9] bg-transparent transition-all duration-200 hover:bg-[#dce8ed] max-[1023px]:flex max-[600px]:h-[44px] max-[600px]:w-[44px] ${
+                        className={`hidden h-[46px] w-[46px] flex-col items-center justify-center gap-[7px] rounded-[9px] border border-white/40 bg-white/10 transition-all duration-200 hover:bg-white/20 max-[1023px]:flex max-[600px]:h-[44px] max-[600px]:w-[44px] ${
                             isOpen
                                 ? 'pointer-events-none opacity-0'
                                 : 'opacity-100'
                         }`}
                     >
-                        <span className="h-[2px] w-5 rounded-[2px] bg-[#202c35]" />
-                        <span className="h-[2px] w-5 rounded-[2px] bg-[#202c35]" />
+                        <span className="h-[2px] w-5 rounded-[2px] bg-white" />
+                        <span className="h-[2px] w-5 rounded-[2px] bg-white" />
                     </button>
 
                 </div>
             </nav>
-
-            {/* MOBILE OVERLAY */}
 
             <button
                 type="button"
@@ -131,8 +119,6 @@ function Navbar() {
                 }`}
             />
 
-            {/* MOBILE SIDEBAR */}
-
             <aside
                 aria-hidden={!isOpen}
                 inert={!isOpen}
@@ -142,8 +128,6 @@ function Navbar() {
                         : 'invisible translate-x-[105%]'
                 }`}
             >
-
-                {/* SIDEBAR HEADER */}
 
                 <div className="flex shrink-0 items-center justify-between">
 
@@ -166,8 +150,6 @@ function Navbar() {
 
                 </div>
 
-                {/* SIDEBAR NAVIGATION */}
-
                 <div className="mt-[65px] max-[600px]:mt-12 max-[650px]:mt-[30px]">
 
                     <p className="mb-[22px] font-['Manrope',sans-serif] text-[10px] font-extrabold tracking-[2px] text-[#71818b]">
@@ -178,7 +160,6 @@ function Navbar() {
 
                         {navLinks.map((link, index) => (
                             <li key={link.name}>
-
                                 <a
                                     href={link.href}
                                     onClick={closeSidebar}
@@ -188,23 +169,18 @@ function Navbar() {
                                             : 'border-[#d9e4e9] bg-white hover:border-[#9bbbc9] hover:bg-[#eaf2f5] hover:text-[#315c75]'
                                     }`}
                                 >
-
                                     <span>{link.name}</span>
 
                                     <span className="font-['Manrope',sans-serif] text-[11px] font-semibold tracking-[1px] text-[#71818b]">
                                         {link.number}
                                     </span>
-
                                 </a>
-
                             </li>
                         ))}
 
                     </ul>
 
                 </div>
-
-                {/* SIDEBAR BOTTOM */}
 
                 <div className="mt-auto border-t border-[#d9e4e9] pt-[30px] max-[650px]:pt-[18px]">
 
