@@ -1,6 +1,6 @@
 import Navbar from "../components/Navbar"
 
-const heroContainerClasses = "mx-auto w-full max-w-[1440px] px-[60px] max-[1023px]:px-[35px] max-[600px]:px-[21px]"
+const heroContainerClasses = "page-container [--container-width:1320px] [--page-gutter:60px] max-[1023px]:[--page-gutter:35px] max-[600px]:[--page-gutter:21px]"
 
 function Home() {
     return (
@@ -10,7 +10,7 @@ function Home() {
             <main>
                 {/* Hero Section */}
 
-                <section className="relative isolate flex min-h-screen items-center overflow-hidden bg-text pb-20 pt-[76px] text-white md:pb-24 max-[600px]:pb-12 max-[600px]:pt-[68px]">
+                <section className="relative isolate flex min-h-screen items-center overflow-hidden bg-text pb-20 pt-[76px] text-white md:pb-24 max-[600px]:min-h-[92svh] max-[600px]:pb-12 max-[600px]:pt-[68px]">
 
                     <style>{`
                         @keyframes tripora-hero-enter {
@@ -38,13 +38,13 @@ function Home() {
                     <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-text/65 via-text/10 to-transparent" />
                     <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-text/35 via-text/10 to-transparent" />
 
-                    <div className={`${heroContainerClasses} relative z-10 py-16 md:py-20`}>
+                    <div className={`${heroContainerClasses} relative z-10 py-16 md:py-20 max-[600px]:py-8`}>
 
                         <div className="grid items-end gap-12 xl:grid-cols-12 xl:gap-8">
 
                             <div className="xl:col-span-8">
 
-                                <div className="tripora-hero-enter mb-6 flex flex-wrap items-center gap-x-4 gap-y-3 text-[9px] font-extrabold tracking-[3px] text-white/75 sm:mb-8 sm:text-[10px] sm:tracking-[4px]">
+                                <div className="tripora-hero-enter mb-6 flex flex-wrap items-center gap-x-4 gap-y-3 text-[9px] font-extrabold tracking-[3px] text-white/75 sm:mb-8 sm:text-[10px] sm:tracking-[4px] max-[600px]:mb-7">
                                     <span className="flex items-center gap-3 text-accent">
                                         <span className="h-[7px] w-[7px] rounded-full bg-accent" />
                                         GO WHERE WONDER LEADS
@@ -54,18 +54,18 @@ function Home() {
                                 </div>
 
                                 <h1 className="tripora-hero-enter tripora-hero-enter-delay-1 font-heading text-[clamp(3rem,7vw,6.5rem)] leading-[0.92] tracking-[-0.035em]">
-                                    The world is yours
+                                    The world is <span className="max-[600px]:block">yours</span>
                                     <span className="mt-1 block sm:mt-2">
                                         to <span className="italic text-accent">discover.</span>
                                     </span>
                                 </h1>
 
-                                <div className="tripora-hero-enter tripora-hero-enter-delay-2 mt-6 max-w-lg sm:mt-8">
+                                <div className="tripora-hero-enter tripora-hero-enter-delay-2 mt-6 max-w-lg sm:mt-8 max-[600px]:mt-7">
                                     <p className="text-[13px] leading-6 text-white/85 sm:text-sm sm:leading-7">
                                         Discover extraordinary destinations and experience the beauty of travelling beyond the ordinary.
                                     </p>
 
-                                    <div className="mt-7 flex flex-wrap items-center gap-3 sm:mt-8 sm:gap-4">
+                                    <div className="mt-7 flex flex-wrap items-center gap-3 sm:mt-8 sm:gap-4 max-[600px]:mt-8 max-[600px]:gap-4">
                                         <a
                                             href="#explore"
                                             className="group inline-flex min-h-12 items-center gap-5 rounded-full border border-accent bg-accent py-1.5 pl-5 pr-1.5 font-body text-[10px] font-extrabold text-text transition-all duration-300 hover:-translate-y-0.5 hover:border-accent-dark hover:bg-accent-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent motion-reduce:transition-none sm:pl-6"
@@ -102,7 +102,7 @@ function Home() {
 
                     </div>
 
-                    <div className="absolute bottom-3 left-0 right-0 z-10 md:bottom-4">
+                    <div className="absolute bottom-3 left-0 right-0 z-10 md:bottom-4 max-[600px]:bottom-5 max-[375px]:hidden">
                         <div className={`${heroContainerClasses} flex items-end justify-between border-t border-white/25 pt-4 text-[8px] font-bold tracking-[1.4px] text-white/65 sm:text-[10px] sm:tracking-[2.5px]`}>
 
                             <span>
@@ -123,6 +123,13 @@ function Home() {
                             </a>
 
                         </div>
+                    </div>
+
+                    <div className={`${heroContainerClasses} absolute bottom-[78px] left-0 right-0 z-10 hidden justify-end xl:flex`}>
+                        <p className="flex items-center gap-3 font-body text-[9px] font-bold tracking-[2.5px] text-white/60">
+                            <span aria-hidden="true" className="h-px w-8 bg-accent/70" />
+                            LET THE WORLD INSPIRE YOU
+                        </p>
                     </div>
 
                 </section>
