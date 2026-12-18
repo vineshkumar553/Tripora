@@ -11,19 +11,14 @@ function Navbar() {
         if (!isOpen) return
 
         const previousOverflow = document.body.style.overflow
-
         document.body.style.overflow = 'hidden'
 
         const handleKeyDown = (event) => {
-            if (event.key === 'Escape') {
-                closeSidebar()
-            }
+            if (event.key === 'Escape') closeSidebar()
         }
 
         const handleResize = () => {
-            if (window.innerWidth >= 1024) {
-                closeSidebar()
-            }
+            if (window.innerWidth >= 1024) closeSidebar()
         }
 
         window.addEventListener('keydown', handleKeyDown)
@@ -44,34 +39,38 @@ function Navbar() {
     ]
 
     const logoClasses =
-        "shrink-0 font-['Instrument_Serif',serif] text-[40px] leading-none tracking-[-1px] text-white no-underline max-[600px]:text-[36px]"
+        "shrink-0 font-['Instrument_Serif',serif] text-[35px] leading-none tracking-[-1px] text-white no-underline max-[600px]:text-[32px]"
 
     const ctaClasses =
-        "inline-flex min-h-[54px] items-center justify-between gap-[22px] whitespace-nowrap rounded-[9px] border border-white/50 bg-white/10 py-2 pl-[22px] pr-[10px] font-['Manrope',sans-serif] text-[12px] font-bold text-white no-underline backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:bg-white/20"
+        "group inline-flex min-h-[46px] items-center justify-between gap-4 whitespace-nowrap rounded-full border border-accent bg-accent py-2 pl-6 pr-2 font-['Manrope',sans-serif] text-[11px] font-extrabold text-[#202c35] no-underline transition-all duration-300 hover:-translate-y-0.5 hover:border-accent-dark hover:bg-accent-dark"
 
     const iconClasses =
-        "flex h-9 w-9 shrink-0 items-center justify-center rounded-[6px] bg-white/[0.16] text-[17px] text-white transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+        "flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#202c35] text-base text-accent transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
 
     return (
         <>
-            <nav className="absolute left-0 top-0 z-[100] w-full border-b border-white/20 bg-black/10 backdrop-blur-md">
+            <nav className="absolute left-0 top-0 z-[100] w-full border-b border-white/20 bg-transparent">
 
-                <div className="mx-auto flex h-[88px] w-full max-w-[1440px] items-center justify-between px-[60px] max-[1023px]:h-20 max-[1023px]:px-[35px] max-[600px]:h-[74px] max-[600px]:px-[21px]">
+                <div className="mx-auto flex h-[76px] w-full max-w-[1440px] items-center justify-between px-[60px] max-[1023px]:px-[35px] max-[600px]:h-[68px] max-[600px]:px-[21px]">
+
+                    {/* Logo */}
 
                     <a href="/" className={logoClasses}>
-                        Tripora<span className="text-white/70">.</span>
+                        Tripora<span className="text-accent">.</span>
                     </a>
 
-                    <ul className="m-0 flex list-none items-center gap-[42px] p-0 max-[1023px]:hidden">
+                    {/* Desktop Navigation */}
+
+                    <ul className="flex items-center gap-[36px] max-[1023px]:hidden">
 
                         {navLinks.map((link, index) => (
                             <li key={link.name}>
                                 <a
                                     href={link.href}
-                                    className={`relative inline-block py-3 font-['Manrope',sans-serif] text-[13px] font-semibold no-underline transition-colors duration-300 ${
+                                    className={`relative inline-block py-3 font-['Manrope',sans-serif] text-[12px] font-semibold text-white/80 transition-colors duration-300 hover:text-white ${
                                         index === 0
-                                            ? 'text-white after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-full after:bg-white after:content-[""]'
-                                            : 'text-white/75 hover:text-white'
+                                            ? 'text-white after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-full after:bg-accent after:content-[""]'
+                                            : ''
                                     }`}
                                 >
                                     {link.name}
@@ -81,99 +80,119 @@ function Navbar() {
 
                     </ul>
 
+                    {/* Desktop CTA */}
+
                     <a
                         href="#plan"
-                        className={`group max-[1023px]:hidden ${ctaClasses}`}
+                        className={`max-[1023px]:hidden ${ctaClasses}`}
                     >
                         <span>Plan Your Journey</span>
                         <span className={iconClasses}>↗</span>
                     </a>
+
+                    {/* Mobile Menu Button */}
 
                     <button
                         type="button"
                         onClick={() => setIsOpen(true)}
                         aria-label="Open navigation"
                         aria-expanded={isOpen}
-                        className={`hidden h-[46px] w-[46px] flex-col items-center justify-center gap-[7px] rounded-[9px] border border-white/40 bg-white/10 transition-all duration-200 hover:bg-white/20 max-[1023px]:flex max-[600px]:h-[44px] max-[600px]:w-[44px] ${
-                            isOpen
-                                ? 'pointer-events-none opacity-0'
-                                : 'opacity-100'
+                        className={`hidden h-[44px] w-[44px] flex-col items-center justify-center gap-[6px] rounded-full border border-accent/60 bg-white/10 backdrop-blur-sm transition-all duration-200 hover:bg-accent/20 max-[1023px]:flex ${
+                            isOpen ? 'pointer-events-none opacity-0' : 'opacity-100'
                         }`}
                     >
-                        <span className="h-[2px] w-5 rounded-[2px] bg-white" />
-                        <span className="h-[2px] w-5 rounded-[2px] bg-white" />
+                        <span className="h-[2px] w-5 rounded-full bg-white" />
+                        <span className="h-[2px] w-5 rounded-full bg-accent" />
                     </button>
 
                 </div>
+
             </nav>
+
+            {/* Sidebar Overlay */}
 
             <button
                 type="button"
                 onClick={closeSidebar}
                 aria-label="Close menu"
                 tabIndex={isOpen ? 0 : -1}
-                className={`fixed inset-0 z-[200] h-full w-full border-0 bg-[rgba(16,24,32,0.48)] p-0 backdrop-blur-[4px] transition-[opacity,visibility] duration-[350ms] ${
+                className={`fixed inset-0 z-[200] h-full w-full border-0 bg-[rgba(16,24,32,0.48)] p-0 backdrop-blur-[5px] transition-[opacity,visibility] duration-[350ms] ${
                     isOpen
                         ? 'visible pointer-events-auto opacity-100'
                         : 'invisible pointer-events-none opacity-0'
                 }`}
             />
 
+            {/* Mobile Sidebar */}
+
             <aside
                 aria-hidden={!isOpen}
                 inert={!isOpen}
-                className={`fixed right-0 top-0 z-[201] flex h-screen h-[100dvh] w-[min(420px,88vw)] flex-col overflow-y-auto border-l border-[#d9e4e9] bg-[#f4f8fa] p-[34px] shadow-[-15px_0_50px_rgba(32,44,53,0.12)] transition-transform duration-[400ms] [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none max-[600px]:px-[22px] max-[600px]:py-[26px] ${
+                className={`fixed right-0 top-0 z-[201] flex h-screen h-[100dvh] w-[min(420px,88vw)] flex-col overflow-y-auto border-l border-white/50 bg-[#f4f8fab1] p-[34px] shadow-[-15px_0_50px_rgba(32,44,53,0.16)] backdrop-blur-2xl transition-transform duration-[400ms] [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none max-[600px]:px-[22px] max-[600px]:py-[26px] ${
                     isOpen
                         ? 'visible translate-x-0'
                         : 'invisible translate-x-[105%]'
                 }`}
             >
 
+                {/* Sidebar Header */}
+
                 <div className="flex shrink-0 items-center justify-between">
 
                     <a
                         href="/"
                         onClick={closeSidebar}
-                        className="font-['Instrument_Serif',serif] text-[39px] leading-none tracking-[-1px] text-[#202c35] no-underline"
+                        className="font-['Instrument_Serif',serif] text-[36px] leading-none tracking-[-1px] text-[#202c35] no-underline"
                     >
-                        Tripora<span className="text-[#315c75]">.</span>
+                        Tripora<span className="text-[#c7f464]">.</span>
                     </a>
 
                     <button
                         type="button"
                         onClick={closeSidebar}
                         aria-label="Close navigation"
-                        className="flex h-11 w-11 items-center justify-center rounded-[9px] border border-[#d9e4e9] bg-transparent text-[28px] leading-none text-[#202c35] transition-colors duration-300 hover:bg-[#dce8ed]"
+                        className="flex h-10 w-10 items-center justify-center rounded-full border border-[#d9e4e9] bg-white/40 text-[26px] leading-none text-[#202c35] transition-all duration-300 hover:border-[#c7f464] hover:bg-[#c7f464]"
                     >
                         ×
                     </button>
 
                 </div>
 
-                <div className="mt-[65px] max-[600px]:mt-12 max-[650px]:mt-[30px]">
+                {/* Sidebar Links */}
 
-                    <p className="mb-[22px] font-['Manrope',sans-serif] text-[10px] font-extrabold tracking-[2px] text-[#71818b]">
+                <div className="mt-[58px] max-[650px]:mt-[30px]">
+
+                    <p className="mb-[22px] flex items-center gap-3 font-['Manrope',sans-serif] text-[10px] font-extrabold tracking-[2px] text-[#71818b]">
+                        <span className="h-[7px] w-[7px] rounded-full bg-[#c7f464]" />
                         NAVIGATION
                     </p>
 
-                    <ul className="m-0 flex list-none flex-col gap-3 p-0 max-[600px]:gap-[10px] max-[650px]:gap-[7px]">
+                    <ul className="flex flex-col gap-3">
 
                         {navLinks.map((link, index) => (
                             <li key={link.name}>
                                 <a
                                     href={link.href}
                                     onClick={closeSidebar}
-                                    className={`flex min-h-[68px] items-center justify-between gap-[18px] rounded-[10px] border px-[17px] py-[14px] font-['Instrument_Serif',serif] text-[28px] text-[#202c35] no-underline transition-colors duration-300 max-[600px]:min-h-[62px] max-[600px]:text-[26px] max-[650px]:min-h-[54px] max-[650px]:px-[15px] max-[650px]:py-[10px] ${
+                                    className={`group flex min-h-[64px] items-center justify-between gap-[18px] rounded-[12px] border px-[17px] py-[14px] font-['Instrument_Serif',serif] text-[27px] no-underline backdrop-blur-md transition-all duration-300 max-[600px]:min-h-[60px] max-[600px]:text-[25px] ${
                                         index === 0
-                                            ? 'border-[#9bbbc9] bg-[#eaf2f5] text-[#315c75]'
-                                            : 'border-[#d9e4e9] bg-white hover:border-[#9bbbc9] hover:bg-[#eaf2f5] hover:text-[#315c75]'
+                                            ? 'border-[#c7f464] bg-[#c7f464]/35 text-[#202c35] shadow-sm'
+                                            : 'border-white/50 bg-white/30 text-[#202c35] hover:border-[#c7f464]/70 hover:bg-white/65'
                                     }`}
                                 >
-                                    <span>{link.name}</span>
 
-                                    <span className="font-['Manrope',sans-serif] text-[11px] font-semibold tracking-[1px] text-[#71818b]">
+                                    <span className="transition-transform duration-300 group-hover:translate-x-1">
+                                        {link.name}
+                                    </span>
+
+                                    <span className={`font-['Manrope',sans-serif] text-[11px] font-semibold tracking-[1px] ${
+                                        index === 0
+                                            ? 'text-[#315c75]'
+                                            : 'text-[#71818b]'
+                                    }`}>
                                         {link.number}
                                     </span>
+
                                 </a>
                             </li>
                         ))}
@@ -182,22 +201,25 @@ function Navbar() {
 
                 </div>
 
-                <div className="mt-auto border-t border-[#d9e4e9] pt-[30px] max-[650px]:pt-[18px]">
+                {/* Sidebar Footer */}
 
-                    <p className="mb-5 font-['Manrope',sans-serif] text-[10px] font-extrabold leading-[1.8] tracking-[1.5px] text-[#71818b]">
+                <div className="mt-auto pt-[28px] max-[650px]:pt-[18px]">
+
+                    <p className="mb-5 flex items-center gap-3 font-['Manrope',sans-serif] text-[10px] font-extrabold leading-[1.8] tracking-[1.5px] text-[#71818b]">
+                        <span className="h-[7px] w-[7px] rounded-full bg-[#c7f464]" />
                         YOUR NEXT ADVENTURE STARTS HERE.
                     </p>
 
                     <a
                         href="#plan"
                         onClick={closeSidebar}
-                        className={`group min-h-[62px] w-full gap-5 py-[10px] pl-5 pr-3 max-[650px]:min-h-[54px] ${ctaClasses}`}
+                        className={`min-h-[58px] w-full py-[10px] pl-5 pr-3 ${ctaClasses}`}
                     >
                         <span>Plan Your Journey</span>
                         <span className={iconClasses}>↗</span>
                     </a>
 
-                    <p className="mt-[30px] font-['Manrope',sans-serif] text-[10px] font-semibold tracking-[1.5px] text-[#71818b] max-[650px]:mt-4">
+                    <p className="mt-[26px] font-['Manrope',sans-serif] text-[10px] font-semibold tracking-[1.5px] text-[#71818b]">
                         TRIPORA © 2026
                     </p>
 

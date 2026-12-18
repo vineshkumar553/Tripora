@@ -9,6 +9,8 @@
   --color-background: #F4F8FA;
   --color-primary: #315C75;
   --color-primary-light: #9BBBC9;
+  --color-accent: #C7F464;
+  --color-accent-dark: #B3E34D;
   --color-secondary: #DCE8ED;
   --color-text: #202C35;
   --color-muted: #71818B;
@@ -23,14 +25,10 @@
 /* Global Variables */
 
 :root {
-  /* Layout */
   --container-width: 1280px;
   --page-gutter: 24px;
-
-  /* Spacing */
   --section-spacing: 100px;
 
-  /* Borders */
   --border-color: #D9E4E9;
   --border-radius: 12px;
 }
@@ -108,20 +106,20 @@
   gap: 18px;
   height: 52px;
   padding: 0 10px 0 22px;
-  background: #315C75;
-  color: #FFFFFF !important;
-  border: 1px solid #315C75;
+  background: var(--color-accent);
+  color: var(--color-text) !important;
+  border: 1px solid var(--color-accent);
   border-radius: 8px;
   font-family: 'Manrope', sans-serif;
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 800;
   letter-spacing: 0.2px;
   transition: all 0.3s ease;
 }
 
 .primary-btn:hover {
-  background: #202C35;
-  border-color: #202C35;
+  background: var(--color-accent-dark);
+  border-color: var(--color-accent-dark);
   transform: translateY(-2px);
 }
 
@@ -132,8 +130,8 @@
   width: 32px;
   height: 32px;
   border-radius: 6px;
-  background: rgba(255, 255, 255, 0.16);
-  color: #FFFFFF;
+  background: var(--color-text);
+  color: var(--color-accent);
   font-size: 16px;
   transition: transform 0.3s ease;
 }
